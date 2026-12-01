@@ -1,5 +1,5 @@
 // ════════════════════════════════════════════════════════════════════════════
-//  enemies.js - waves, enemy spawning, enemy AI and enemy shooting
+//  enemies.js
 // ════════════════════════════════════════════════════════════════════════════
 
 function enemiesInWave(n)  { return WAVE.baseEnemies + WAVE.perWave * n; }

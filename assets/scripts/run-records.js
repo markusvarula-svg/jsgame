@@ -1,5 +1,5 @@
 // ════════════════════════════════════════════════════════════════════════════
-//  run-records.js - run history and menu leaderboard, stored in MariaDB through api/runs.php
+//  run-records.js
 // ════════════════════════════════════════════════════════════════════════════
 
 const RUN_API_URL = 'api/runs.php';

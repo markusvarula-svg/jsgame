@@ -1,5 +1,5 @@
 // ════════════════════════════════════════════════════════════════════════════
-//  config.js - every number you may want to tweak lives here
+//  config.js
 // ════════════════════════════════════════════════════════════════════════════
 
 const TILE = 48;
@@ -118,7 +118,7 @@ const ENEMY_TYPES = {
   redV2: {
     from: 10, weight: 1, hp: 100, speed: 75, wanderSpeed: 55, size: 18, points: 40, sides: 3,
     damage: 8, fireDelay: 3.2, bulletSpeed: 300, bullets: 3, gap: 0.3, burst: 2, prefDist: 210,
-    color: '#f04a50', dark: '#79232d', line: '#ffb0a8', info: 'RED V2 - ',
+    color: '#9c292d', dark: '#79232d', line: '#ffb0a8', info: 'RED V2 - ',
   },
   greenV2: {
     from: 14, weight: 1, hp: 60, speed: 38, wanderSpeed: 30, size: 18, points: 55, sides: 4,

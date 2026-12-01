@@ -1,5 +1,5 @@
 // ════════════════════════════════════════════════════════════════════════════
-//  weapon.js - the player's one pistol and everything the cards do to it
+//  weapon.js
 // ════════════════════════════════════════════════════════════════════════════
 
 function cardCount(id) { return player.cards[id] || 0; }

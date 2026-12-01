@@ -1,5 +1,5 @@
 // ════════════════════════════════════════════════════════════════════════════
-//  shop.js - persistent between-run currency and permanent upgrades
+//  shop.js
 // ════════════════════════════════════════════════════════════════════════════
 
 const META_PROGRESS_KEY = 'cube-wars-meta-progress';

@@ -1,5 +1,5 @@
 // ════════════════════════════════════════════════════════════════════════════
-//  map.js - square-block world: generation, collision, line of sight, pathfinding
+//  map.js
 //
 //  Grid values: 0 floor | 1 solid block
 // ════════════════════════════════════════════════════════════════════════════
