@@ -68,6 +68,7 @@ function startGame() {
 
 function beginRun() {
   setupGame();
+  startRunToken();
   state = 'play';
   freeCardPullsRemaining = shopLevel('startingPulls');
   if (freeCardPullsRemaining > 0) openCards();

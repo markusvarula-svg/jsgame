@@ -4,14 +4,32 @@
 
 const RUN_API_URL = 'api/runs.php';
 
+let runTokenPromise = Promise.resolve(null);
+
 function initRunRecords() {
   loadRunRecords();
+}
+
+// Called when a run begins: asks the server for a signed start-time token
+function startRunToken() {
+  if (window.CUBE_WARS_DEV) return;
+  runTokenPromise = fetch(RUN_API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ action: 'start' }),
+  })
+    .then(response => {
+      if (!response.ok) throw new Error('No run token');
+      return response.json();
+    })
+    .then(data => data.token)
+    .catch(() => null);
 }
 
 function saveRunRecord(record) {
   if (window.CUBE_WARS_DEV) return Promise.resolve();
 
-  return fetch(RUN_API_URL, {
+  return runTokenPromise.then(token => fetch(RUN_API_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -19,8 +37,9 @@ function saveRunRecord(record) {
       wave:  Math.floor(record.wave),
       kills: Math.floor(record.kills),
       cards: Math.floor(record.cardsTaken),
+      token: token,
     }),
-  })
+  }))
     .then(response => { if (!response.ok) throw new Error('Run save failed'); })
     .then(loadRunRecords)
     .catch(() => showRunRecordStatus('RUN RECORD COULD NOT BE SAVED'));
